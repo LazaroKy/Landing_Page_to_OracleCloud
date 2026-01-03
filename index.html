@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <title>Oracle Cloud</title>
+
+    <style>
+      body {
+        background-color: #ffcccc;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      h1 {
+        font-size: 4rem;
+        color: #660000;
+      }
+
+      p {
+        font-size: 1em;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Mãe, eu tô na Oracle Cloud</h1>
+
+    <p id="data"></p>
+    <p id="hora"></p>
+
+    <script>
+      function atualizarDataHora() {
+        const agora = new Date();
+
+        const opcoesData = {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        };
+
+        const dataFormatada = agora.toLocaleDateString('pt-BR', opcoesData);
+        const horaFormatada = agora.toLocaleTimeString('pt-BR');
+
+        document.getElementById('data').textContent = dataFormatada;
+        document.getElementById('hora').textContent = horaFormatada;
+      }
+
+      atualizarDataHora();
+    </script>
+  </body>
+</html>
